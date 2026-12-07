@@ -1,6 +1,6 @@
 {
   "name": "cheeky-menu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Swap the browser's right-click menu for a small, cheeky one with random jokes. One small file, no dependencies.",
   "type": "module",
   "main": "cheeky-menu.js",

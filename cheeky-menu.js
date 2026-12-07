@@ -160,6 +160,9 @@ export function cheekyMenu(options = {}) {
 
   function open(x, y) {
     close();
+    // Re-check the styles on every open: page-swapping routers (Astro, Turbo, htmx, …) can
+    // replace <head> and drop them.
+    if (o.styles) injectStyles();
     if (o.onOpen) o.onOpen(x, y);
     restore = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const mood = o.moods[Math.min(count(), o.moods.length) - 1] ?? '';
