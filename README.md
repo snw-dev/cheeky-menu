@@ -48,7 +48,8 @@ cheekyMenu({
 
 | Option       | Default                     | What it does                                                          |
 | ------------ | --------------------------- | --------------------------------------------------------------------- |
-| `moods`      | 6 built-in lines            | Top line, one per right-click this visit. The last one repeats.       |
+| `moods`      | 6 built-in lines            | Top line, one per right-click this visit.                             |
+| `moodOrder`  | `'escalate'`                | `'escalate'` stays on the last line, `'cycle'` loops, `'random'` shuffles. |
 | `items`      | Copy, View source, Inspect  | Buttons. Each has `label` and `replies`, plus an optional `href`.     |
 | `cta`        | `null`                      | Optional link under a divider, e.g. `{ label, href }`.                |
 | `label`      | `'Not the usual menu'`      | Accessible name of the menu.                                          |
@@ -62,7 +63,7 @@ cheekyMenu({
 An item with `replies` is a button that shows a random reply, never the same twice in a row.
 An item with only an `href` is a plain link.
 
-`cheekyMenu()` returns `{ open(x, y), close(), destroy() }`.
+`cheekyMenu()` returns `{ open(x, y), close(), set(options), destroy() }`.
 
 ## Styling
 

@@ -112,6 +112,7 @@ function el(tag, cls, text = '') {
 export function cheekyMenu(options = {}) {
   const o = {
     moods: DEFAULT_MOODS,
+    moodOrder: 'escalate',
     items: DEFAULT_ITEMS,
     cta: null,
     label: 'Not the usual menu',
@@ -123,12 +124,13 @@ export function cheekyMenu(options = {}) {
     onOpen: null,
     ...options,
   };
-  if (typeof document === 'undefined') return { open() {}, close() {}, destroy() {} };
+  if (typeof document === 'undefined') return { open() {}, close() {}, set() {}, destroy() {} };
   if (o.styles) injectStyles();
 
   let menu = null;
   let restore = null;
   let last = '';
+  let lastMood = '';
   let visits = 0;
 
   // Right-clicks this visit: sessionStorage when allowed, otherwise just this page view.
@@ -165,7 +167,21 @@ export function cheekyMenu(options = {}) {
     if (o.styles) injectStyles();
     if (o.onOpen) o.onOpen(x, y);
     restore = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const mood = o.moods[Math.min(count(), o.moods.length) - 1] ?? '';
+    // Top line: 'escalate' walks through the moods and stays on the last one, 'cycle' loops
+    // back to the first, 'random' picks any but the one shown last time.
+    const n = count();
+    const len = o.moods.length;
+    let mood = '';
+    if (len && o.moodOrder === 'random') {
+      mood = lastMood;
+      while (mood === lastMood && len > 1) mood = o.moods[Math.floor(Math.random() * len)];
+      if (len === 1) mood = o.moods[0];
+    } else if (len && o.moodOrder === 'cycle') {
+      mood = o.moods[(n - 1) % len];
+    } else if (len) {
+      mood = o.moods[Math.min(n, len) - 1];
+    }
+    lastMood = mood;
 
     menu = el('div', 'cheeky-menu');
     menu.setAttribute('role', 'menu');
@@ -246,6 +262,10 @@ export function cheekyMenu(options = {}) {
   return {
     open,
     close: () => close(),
+    /** Change options on the fly, e.g. set({ moodOrder: 'random' }). */
+    set(opts) {
+      Object.assign(o, opts);
+    },
     destroy() {
       close();
       document.removeEventListener('pointerdown', onDown);

@@ -64,6 +64,9 @@
         font-weight: 600;
         color: #c2361b;
       }
+      .order label {
+        margin-left: 14px;
+      }
       textarea {
         width: 100%;
         min-height: 90px;
@@ -92,6 +95,12 @@
         time, and every button has a pile of random replies, so keep clicking Copy.
       </p>
       <div class="try">Right-click me</div>
+      <p class="order">
+        Top line:
+        <label><input type="radio" name="order" value="escalate" checked /> Escalate</label>
+        <label><input type="radio" name="order" value="cycle" /> Cycle</label>
+        <label><input type="radio" name="order" value="random" /> Random</label>
+      </p>
       <p>Form fields keep the normal menu, so people can still paste:</p>
       <textarea aria-label="Try right-clicking in here">Right-click in here for the normal menu.</textarea>
     </main>
@@ -100,9 +109,12 @@
          server, use the ES module instead: import { cheekyMenu } from './cheeky-menu.js' -->
     <script src="../cheeky-menu.global.js"></script>
     <script>
-      CheekyMenu.cheekyMenu({
+      const menu = CheekyMenu.cheekyMenu({
         cta: { label: 'Start a project →', href: 'https://snw.com.au/contact?topic=web' },
       });
+      document.querySelectorAll('input[name="order"]').forEach((r) =>
+        r.addEventListener('change', () => menu.set({ moodOrder: r.value })),
+      );
     </script>
   </body>
 </html>

@@ -8,8 +8,13 @@ export interface CheekyMenuItem {
 }
 
 export interface CheekyMenuOptions {
-  /** Top line, one per right-click this visit; the last one repeats. */
+  /** Top line, one per right-click this visit (see moodOrder). */
   moods?: string[];
+  /**
+   * How the top line moves: 'escalate' (default) goes through moods in order and stays on the
+   * last one, 'cycle' loops back to the first, 'random' picks a different one each time.
+   */
+  moodOrder?: 'escalate' | 'cycle' | 'random';
   /** Menu buttons. Defaults to Copy, View source and Inspect with cheeky replies. */
   items?: CheekyMenuItem[];
   /** Optional call-to-action link under a divider, e.g. { label: 'Contact us →', href: '/contact' }. */
@@ -35,6 +40,8 @@ export interface CheekyMenu {
   open(x: number, y: number): void;
   /** Close the menu if it is open. */
   close(): void;
+  /** Change options on the fly, e.g. set({ moodOrder: 'random' }). */
+  set(options: CheekyMenuOptions): void;
   /** Close it and remove every listener. */
   destroy(): void;
 }
