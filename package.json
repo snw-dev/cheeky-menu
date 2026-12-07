@@ -1,0 +1,27 @@
+{
+  "name": "cheeky-menu",
+  "version": "1.0.0",
+  "description": "Swap the browser's right-click menu for a small, cheeky one with random jokes. One small file, no dependencies.",
+  "type": "module",
+  "main": "cheeky-menu.js",
+  "module": "cheeky-menu.js",
+  "types": "cheeky-menu.d.ts",
+  "files": [
+    "cheeky-menu.js",
+    "cheeky-menu.global.js",
+    "cheeky-menu.d.ts"
+  ],
+  "keywords": [
+    "context-menu",
+    "right-click",
+    "easter-egg",
+    "fun",
+    "menu"
+  ],
+  "homepage": "https://snw.com.au/demos/cheeky-menu",
+  "author": "SNW Labs (https://snw.com.au)",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
