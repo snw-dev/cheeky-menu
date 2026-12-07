@@ -126,4 +126,4 @@ It's plain JavaScript and the DOM, with no framework.
 
 ## Licence
 
-MIT. See `LICENSE`. Made by [SNW Labs](https://snw.com.au).
+MIT. See `LICENSE`. Made by [SNW Labs](https://snw.com.au). Co-author: [bellidux-dev](https://github.com/bellidux-dev).
